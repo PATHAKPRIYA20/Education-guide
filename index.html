@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#login">Login</a></li>
+            <li><a href="#skilltest">Skill Test</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section id="home" class="section">
+        <h1>Welcome to Career Explorer</h1>
+        <img src="/d:/downloads/pictures/home.jpg" alt="Home Banner" class="banner-img">
+        <p>Discover your path in Engineering, Medical, or Commerce. Explore degrees, entrance exams, and more!</p>
+    </section>
+    <section id="login" class="section">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+    <section id="skilltest" class="section">
+        <h2>Skill Test</h2>
+        <p>Take our quick skill test to find your best-fit field!</p>
+        <button onclick="startSkillTest()">Start Test</button>
+        <div id="skillTestResult"></div>
+    </section>
+    <section id="explore" class="section">
+        <h2>Explore Fields</h2>
+        <div class="fields">
+            <button onclick="showField('engineering')">Engineering</button>
+            <button onclick="showField('medical')">Medical</button>
+            <button onclick="showField('commerce')">Commerce</button>
+        </div>
+        <div id="fieldDetails">
+            <!-- Field details will be shown here -->
+        </div>
+    </section>
+    <section id="contact" class="section">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <script>
+        // Smooth scroll navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Field details data
+        const fields = {
+            engineering: {
+                img: '/d:/downloads/pictures/engineering.jpg',
+                desc: 'Engineering is the application of science and math to solve problems. It offers diverse career opportunities in technology, infrastructure, and innovation.',
+                degrees: [
+                    'B.Tech/B.E',
+                    'M.Tech/M.E',
+                    'Ph.D. in Engineering'
+                ],
+                exams: [
+                    { name: 'JEE Main', link: 'https://jeemain.nta.nic.in/' },
+                    { name: 'JEE Advanced', link: 'https://jeeadv.ac.in/' },
+                    { name: 'BITSAT', link: 'https://www.bitsadmission.com/' }
+                ]
+            },
+            medical: {
+                img: '/d:/downloads/pictures/medical.jpg',
+                desc: 'Medical field focuses on the diagnosis, treatment, and prevention of diseases. It is ideal for those passionate about healthcare and helping others.',
+                degrees: [
+                    'MBBS',
+                    'BDS',
+                    'BAMS',
+                    'BHMS',
+                    'MD/MS'
+                ],
+                exams: [
+                    { name: 'NEET UG', link: 'https://neet.nta.nic.in/' },
+                    { name: 'AIIMS MBBS', link: 'https://www.aiimsexams.ac.in/' },
+                    { name: 'JIPMER', link: 'https://jipmer.edu.in/' }
+                ]
+            },
+            commerce: {
+                img: '/d:/downloads/pictures/commerce.jpg',
+                desc: 'Commerce deals with trade, business, and finance. It is suitable for those interested in economics, management, and entrepreneurship.',
+                degrees: [
+                    'B.Com',
+                    'BBA',
+                    'M.Com',
+                    'MBA'
+                ],
+                exams: [
+                    { name: 'CA Foundation', link: 'https://www.icai.org/' },
+                    { name: 'CMA Foundation', link: 'https://icmai.in/' },
+                    { name: 'CUET', link: 'https://cuet.samarth.ac.in/' }
+                ]
+            }
+        };
+
+        function showField(field) {
+            const data = fields[field];
+            document.getElementById('fieldDetails').innerHTML = `
+                <div class="field-card">
+                    <img src="${data.img}" alt="${field} image" class="field-img">
+                    <h3>${field.charAt(0).toUpperCase() + field.slice(1)}</h3>
+                    <p>${data.desc}</p>
+                    <h4>Famous Degrees:</h4>
+                    <ul>${data.degrees.map(d => `<li>${d}</li>`).join('')}</ul>
+                    <h4>Entrance Exams:</h4>
+                    <ul>${data.exams.map(e => `<li><a href="${e.link}" target="_blank">${e.name}</a></li>`).join('')}</ul>
+                </div>
+            `;
+        }
+
+        // Skill Test (simple demo)
+        function startSkillTest() {
+            const resultDiv = document.getElementById('skillTestResult');
+            resultDiv.innerHTML = `
+                <p>Which subject do you like most?</p>
+                <button onclick="showSkillResult('engineering')">Math/Physics</button>
+                <button onclick="showSkillResult('medical')">Biology/Chemistry</button>
+                <button onclick="showSkillResult('commerce')">Economics/Business</button>
+            `;
+        }
+        function showSkillResult(field) {
+            showField(field);
+            document.getElementById('skillTestResult').innerHTML = `<p>You may be interested in <b>${field.charAt(0).toUpperCase() + field.slice(1)}</b>!</p>`;
+        }
+
+        // Simple form handlers
+        document.getElementById('loginForm').onsubmit = e => {
+            e.preventDefault();
+            alert('Login functionality is a demo.');
+        };
+        document.getElementById('contactForm').onsubmit = e => {
+            e.preventDefault();
+            alert('Thank you for contacting us!');
+        };
+    </script>
+</body>
+</html> 
